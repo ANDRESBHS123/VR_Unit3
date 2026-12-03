@@ -4,7 +4,7 @@ let houses = [], myhouse;
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene")
-  myhouse = document.querySelector("myhouse")
+  myhouse = document.getelementById("myhouse")
 
       
   loop();
