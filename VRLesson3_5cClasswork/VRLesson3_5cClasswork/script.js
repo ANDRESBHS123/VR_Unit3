@@ -23,6 +23,14 @@ function loop(){
      Note: Explore the Block class for an understanding of the 
      above two tasks.
   */
+  for(let blocks of blocks){
+    if(dart && distance(block.obj,dart.obj) < 1){
+      block.obj.setAttribute("opacity",0);
+
+
+    }
+  
+  }
 
   if(dart){
     dart.fly();
