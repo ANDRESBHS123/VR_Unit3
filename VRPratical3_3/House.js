@@ -1,19 +1,20 @@
 class House{
     constructor(x,y,z){
         this.x = x;
-        this.y = y;
         this.z = z;
-        this.dy = -0.01;
-    }
-    
-    this.obj.setAttribute("position", {x:this.x, y:this.y, z:this.z});
-    scene.append(this.obj);
 
+        this.y = y;
+        this.dy = rnd(1,10) / 50
+
+        this.obj = myhouse.cloneNode(true);
+
+        this.obj.setAttribute("position",{x:x,y:y,z:z});
+        screen.append(this.obj);
+
+    }
 
     fall(){
-        if(this.fall){
-            this.y += this.dy;
-            this.obj.setAttribute("position", {x:this.x, y:this.y, z:this.z});
-        }
+        this.y += this.dy;
+        this.obj.setAttribute("position",{x:this.x, y:this.y, z:this.z});
     }
-}
+    }
