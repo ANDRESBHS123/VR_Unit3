@@ -1,25 +1,22 @@
-let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
-let scene, houses = [ ], myhouse;
+let myhouse;
 
 window.addEventListener("DOMContentLoaded",function() {
-  scene = document.querySelector("a-scene");
-  myhouse = document.querySelector("#myhouse");
-
-
-  for(let x = -10; x < 10; x += 2){
-    for(let z = -10; z < 10; z += 2){
-      let h = new houses(x, 1, z);
-      houses.push(h);
-    }
-  }
-
-  
+  myhouse = document.getElementById("myhouse")
+  myhouse.r = -45;
+  myhouse.dr = 1;
+  myhouse.addEventListener("mouseenter",function(){
+    this.fly = true
+  })
+  myhouse.addEventListener("mouseleave",function(){
+    this.fly = false
+  })
   loop();
 })
 
 function loop(){
-  for(let h of houses){
-    h.launch();
+  if(myhouse.fly){
+    myhouse.r += myhouse.dr;
+    myhouse.setAttribute("rotation",{x:myhouse.r,y:0,z:0})
   }
-  window.requestAnimationFrame(loop);
+  window.requestAnimationFrame( loop );
 }
