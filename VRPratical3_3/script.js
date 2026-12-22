@@ -1,16 +1,25 @@
-let myhouse;
+let myhouse, myhouse2;
 
 window.addEventListener("DOMContentLoaded",function() {
   myhouse = document.getElementById("myhouse")
+  myhouse2 = document.getElementById("myhouse2")
+ 
   myhouse.r = -45;
   myhouse.dr = 1;
+
+  myhouse2.r = -45;
+  myhouse2.dr = 1;
+  
   myhouse.addEventListener("mouseenter",function(){
     this.fly = true
   })
   myhouse.addEventListener("mouseleave",function(){
     this.fly = false
-  })
-  loop();
+   })
+  
+  
+  
+   loop();
 })
 
 function loop(){
