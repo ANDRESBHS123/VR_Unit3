@@ -1,19 +1,41 @@
-let scene;
-let houses = [];
+let rnd = (l,u) => Math.random() * (u-l) + l
+let scene, camera, dart, blocks = [];
 
-window.addEventListener("DOMContentLoaded)",function() {
-  scene = document.querySelector("a-scene")
-  for(let r = -10; r < 10; r += 2)
-    for(let c = -10; c < 10; c += 2)
-     houses.push(new House(r,c))
+window.addEventListener("DOMContentLoaded",function() {
+  scene = document.querySelector("a-scene");
+  camera = document.querySelector("a-camera");
 
-  loop();
+  window.onclick = ()=>{
+    dart = new Dart();
+  } 
+  for(let i = 0; i < 20; i++){
+    let x = rnd(-10,10);
+    let z = rnd(-10,10);
+    blocks.push(new Block(x,z));
+  }
+  setTimeout(loop,100);
 })
 
 function loop(){
-  for(let houses of houses){
-    houses.update();
+  for(let block of blocks){
+    if(dart && distance(block.obj,dart.obj) < 1){
+      block.obj.setAttribute("opacity",0);
+    }
   }
-
+  if(dart){
+    dart.fly();
+  }
   window.requestAnimationFrame(loop);
+}
+
+function distance(obj1,obj2){
+  let x1 = obj1.object3D.position.x;
+  let y1 = obj1.object3D.position.y;
+  let z1 = obj1.object3D.position.z;
+  let x2 = obj2.object3D.position.x;
+  let y2 = obj2.object3D.position.y;
+  let z2 = obj2.object3D.position.z;
+
+  let d = Math.sqrt(Math.pow(x1-x2,2) + Math.pow(y1-y2,2) + Math.pow(z1-z2,2));
+  return d;
 }
