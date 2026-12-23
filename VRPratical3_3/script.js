@@ -1,22 +1,19 @@
-let myhouse;
+let scene;
+let houses = [];
 
-window.addEventListener("DOMContentLoaded",function() {
-  myhouse = document.getElementById("myhouse")
+window.addEventListener("DOMContentLoaded)",function() {
+  scene = document.querySelector("a-scene")
+  for(let r = -10; r < 10; r += 2)
+    for(let c = -10; c < 10; c += 2)
+     houses.push(new House(r,c))
 
-  myhouse.r = -45;
-  myhouse.dr = 1;
-  
-  myhouse.addEventListener("click",function(){
-    this.fly = true
-  })
-  
-   loop();
+  loop();
 })
 
 function loop(){
-  if(myhouse.fly){
-    myhouse.r += myhouse.dr;
-    myhouse.setAttribute("rotation",{x:myhouse.r,y:0,z:0})
-   
-  window.requestAnimationFrame( loop );
-}}
+  for(let houses of houses){
+    houses.update();
+  }
+
+  window.requestAnimationFrame(loop);
+}
